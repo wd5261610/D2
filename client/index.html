@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#06070b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>DOTFALL · 点落深渊</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306070b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23d8b45a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff3c4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-text">DOTFALL<em>点落深渊</em></span>
+    </div>
+    <div class="top-gold" id="top-gold">
+      <span class="coin"></span><span id="gold-value">0</span>
+    </div>
+  </header>
+
+  <main id="view">
+    <section class="screen loading">
+      <div class="loader-ring"></div>
+      <p>正在点亮深渊…</p>
+    </section>
+  </main>
+
+  <nav id="tabs" class="hidden">
+    <button data-action="tab" data-tab="adventure"><span class="tab-ico">◎</span>冒险</button>
+    <button data-action="tab" data-tab="hero"><span class="tab-ico">◈</span>角色</button>
+    <button data-action="tab" data-tab="bag"><span class="tab-ico">▣</span>背包</button>
+    <button data-action="tab" data-tab="stash"><span class="tab-ico">▤</span>仓库</button>
+    <button data-action="tab" data-tab="skills"><span class="tab-ico">✦</span>技能</button>
+    <button data-action="tab" data-tab="shop"><span class="tab-ico">⌂</span>商店</button>
+    <button data-action="tab" data-tab="auction"><span class="tab-ico">⇄</span>交易</button>
+    <button data-action="tab" data-tab="records"><span class="tab-ico">▦</span>统计</button>
+  </nav>
+
+  <section id="run-layer" class="hidden">
+    <canvas id="arena"></canvas>
+    <div id="run-hud">
+      <div class="run-top">
+        <div class="run-depth"><span id="run-room">第 1 层</span><small id="run-state">自动战斗中</small></div>
+        <div class="run-top-actions">
+          <button class="btn btn-ghost btn-sm" data-action="idle-settings">设置</button>
+          <button class="btn btn-ghost btn-sm" data-action="minimize-run">后台</button>
+          <button id="retreat-btn" class="btn btn-ghost btn-sm" data-action="retreat">撤离</button>
+        </div>
+      </div>
+      <div class="run-stats">
+        <span>Lv.<b id="run-level">1</b></span>
+        <span>击杀 <b id="run-kills">0</b></span>
+        <span>金币 <b id="run-gold">0</b></span>
+        <span>掉落 <b id="run-loot">0</b></span>
+        <span>宝石 <b id="run-gems">0</b></span>
+        <span>药水 <b id="run-potions">0</b></span>
+        <span>法力 <b id="run-mana">0/0</b></span>
+      </div>
+      <div class="run-xp"><i id="run-xp-fill"></i><em id="run-xp-text"></em></div>
+      <div id="run-log"></div>
+      <div class="run-bottom">
+        <div class="orb-wrap">
+          <div class="orb hp-orb">
+            <div class="orb-fill" id="hp-fill"></div>
+            <div class="orb-text"><b id="hp-text">0</b><small>生命</small></div>
+          </div>
+          <div class="mana-bar"><i id="mana-fill"></i></div>
+        </div>
+        <div id="run-skills"></div>
+      </div>
+      <div id="room-banner" class="room-banner hidden"></div>
+    </div>
+  </section>
+
+  <div id="idle-dock" class="hidden">
+    <span class="idle-dock-dot"></span>
+    <div class="idle-dock-info">
+      <b id="idle-dock-title">后台挂机中</b>
+      <small id="idle-dock-text">正在战斗…</small>
+    </div>
+    <button class="btn btn-ghost btn-sm" data-action="idle-settings">设置</button>
+    <button class="btn btn-ghost btn-sm" data-action="open-run">回到战斗</button>
+    <button class="btn btn-ghost btn-sm" data-action="retreat">停止</button>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts"></div>
+</div>
+<script src="./js/app.js" type="module"></script>
+</body>
+</html>
